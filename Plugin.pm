@@ -14,6 +14,8 @@ use Slim::Player::Client;
 use Slim::Utils::Log;
 use Slim::Utils::Prefs;
 use Slim::Web::Pages;
+use Slim::Schema;
+use Template::Stash;
 
 use Plugins::Lyphile::Settings;
 use Plugins::Lyphile::VLC::Control;
@@ -87,8 +89,34 @@ sub writeJsonRpcFile {
 	}
 }
 
+# Comment of an album: the comment(s) carried by all of its tracks. Empty if the tracks differ.
+sub albumComment {
+	my ($albumId) = @_;
+	return '' unless $albumId && $albumId =~ /^\d+$/;
+
+	my $sth = Slim::Schema->dbh->prepare_cached(q{
+		SELECT comments.value FROM comments
+		JOIN tracks ON tracks.id = comments.track
+		WHERE tracks.album = ? AND tracks.audio = 1
+		GROUP BY comments.value
+		HAVING COUNT(DISTINCT tracks.id) = (SELECT COUNT(*) FROM tracks WHERE album = ? AND audio = 1)
+		ORDER BY MIN(comments.id)
+	});
+	$sth->execute($albumId, $albumId);
+
+	my @comments;
+	while ( my ($value) = $sth->fetchrow_array ) {
+		utf8::decode($value);
+		push @comments, $value;
+	}
+	return join(' / ', @comments);
+}
+
 sub initPlugin {
 	my $class = shift;
+
+	# used by HTML/Lyphile/xmlbrowser.html: [% item.id.lyphile_album_comment %]
+	$Template::Stash::SCALAR_OPS->{lyphile_album_comment} = \&albumComment;
 
 	setHelperEnv();
 	writeJsonRpcFile();

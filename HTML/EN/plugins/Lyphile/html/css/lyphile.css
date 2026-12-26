@@ -27,3 +27,26 @@ body, input, select, textarea, button,
 .x-btn button, .x-menu-list-item, .x-form-field, .x-tab-strip span.x-tab-strip-text {
 	font-family: Ubuntu, sans-serif !important;
 }
+
+/* album comment in the album list */
+.lyphileAlbumComment {
+	font-size: 75%;
+	opacity: 0.7;
+}
+
+/* square album artwork, as in Material skin: fill the square and crop, keeping the top */
+.thumbArtwork img[src*="music/"][src*="/cover"],
+.browseCover img[src*="music/"][src*="/cover"],
+.playlistCover img[src*="music/"][src*="/cover"] {
+	object-fit: cover;
+	object-position: 50% 0%;
+}
+.thumbArtwork img[src*="music/"][src*="/cover"] {
+	width: 100% !important;
+	height: 100% !important;
+}
+.browseCover img[src*="music/"][src*="/cover"],
+.playlistCover img[src*="music/"][src*="/cover"] {
+	width: 50px !important;
+	height: 50px !important;
+}

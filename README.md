@@ -40,6 +40,11 @@ Copy the `Lyphile` folder into the `Plugins` directory of the server cache (for 
 
 ## Changelog
 
+### 27.0.1
+- Album list: the album comment shows under the album and artist, when all tracks of the album carry it.
+- Album artwork is square, as in the Material skin: it fills the square and is cropped, keeping the top.
+- Version numbers now follow the year (27.x.y).
+
 ### 1.2
 - Bug fix: the log page of a player showed "Log not found" after about 10 seconds, when it refreshed itself, and for its lines, search and Download controls. The viewer of the core sends those as a POST or a link without the player and type, which the server does not pass on to the page. They are now taken from the address of the request or from the page that sent it.
 
@@ -56,7 +61,7 @@ Copy the `Lyphile` folder into the `Plugins` directory of the server cache (for 
 - First release.
 
 ## Version
-1.2
+27.0.1
 
 ## Author
 nicos
