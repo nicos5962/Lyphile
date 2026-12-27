@@ -40,6 +40,9 @@ Copy the `Lyphile` folder into the `Plugins` directory of the server cache (for 
 
 ## Changelog
 
+### 27.0.2
+- Short description: "Add support for external players (VLC, mpv, ffmpeg) and the Lyphile skin".
+
 ### 27.0.1
 - Album list: the album comment shows under the album and artist, when all tracks of the album carry it.
 - Album artwork is square, as in the Material skin: it fills the square and is cropped, keeping the top.
@@ -61,7 +64,7 @@ Copy the `Lyphile` folder into the `Plugins` directory of the server cache (for 
 - First release.
 
 ## Version
-27.0.1
+27.0.2
 
 ## Author
 nicos

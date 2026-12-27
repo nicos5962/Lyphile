@@ -4,7 +4,7 @@ PLUGIN_LYPHILE
 	EN	Lyphile
 
 PLUGIN_LYPHILE_DESC
-	EN	Lyphile skin, based on the Default skin.
+	EN	Add support for external players (VLC, mpv, ffmpeg) and the Lyphile skin
 
 PLUGIN_LYPHILE_VLC
 	EN	VLC
